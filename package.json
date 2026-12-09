@@ -1,6 +1,6 @@
 {
 	"name": "weblog",
-	"version": "4.0.0",
+	"version": "4.0.1",
 	"scripts": {
 		"makepot": "wp i18n make-pot . languages/weblog.pot --skip-js --exclude=node_modules,deploy",
 		"deploy": "npm-run-all makepot deploy:bundle",

@@ -43,10 +43,6 @@ The exceptions to license are as follows:
 
 == Screenshots ==
 
-* https://unsplash.com/photos/BbQLHCpVUqA - License CC0 Public Domain
-* https://unsplash.com/photos/GANqCr1BRTU - License CC0 Public Domain
-* https://unsplash.com/photos/gpxmrWz_hjA - License CC0 Public Domain
-* https://unsplash.com/photos/sFTbc-OviRc - License CC0 Public Domain
 * no-image-690-400.jpg self created GPLv2
 
 == Changelog ==

@@ -10,6 +10,11 @@ on:
         description: 'Dry run (no commit)'
         required: false
         default: 'false'
+      replace:
+        description: 'Replace existing SVN version folder if present'
+        required: false
+        default: false
+        type: boolean
       slug:
         description: 'WordPress.org theme slug (defaults to repo name)'
         required: false
@@ -94,6 +99,7 @@ jobs:
           SVN_USERNAME: ${{ secrets.SVN_USERNAME }}
           SVN_PASSWORD: ${{ secrets.SVN_PASSWORD }}
           DRY_RUN: ${{ inputs.dry_run || 'false' }}
+          REPLACE: ${{ inputs.replace || 'false' }}
         run: |
           set -euo pipefail
 
@@ -114,9 +120,14 @@ jobs:
             svn update --set-depth infinity assets
           fi
 
-          if [[ -d "$VERSION" ]]; then
+          if [[ -d "$VERSION" && "$REPLACE" != "true" ]]; then
             echo "ℹ Version $VERSION already published"
             exit 0
+          fi
+
+          if [[ -d "$VERSION" ]]; then
+            echo "→ Replacing existing SVN folder $VERSION"
+            svn update --set-depth infinity "$VERSION"
           fi
 
           mkdir -p "$VERSION"
@@ -129,6 +140,7 @@ jobs:
           fi
 
           svn add "$VERSION" --force > /dev/null
+          svn status "$VERSION" | awk '$1=="!"{print $2}' | xargs -r svn delete --force
 
           if [[ -d assets/ ]]; then
             for ext in png jpg gif svg; do
